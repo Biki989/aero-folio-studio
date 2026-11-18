@@ -1,0 +1,33 @@
+.aero-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #69cbdc url('/images/aero-hero.webp') center center / cover no-repeat;
+}
+.aero-live-water { position: absolute; inset: 0; opacity: 0; transition: opacity .65s ease-out; }
+.aero-live-water[data-ready='true'] { opacity: 1; }
+.aero-world canvas { display: block; }
+@media (prefers-reduced-motion: reduce) { .aero-live-water { transition: none; } }
+@media (max-width: 700px) {
+  .aero-world { background: linear-gradient(#0066b5, #4cc8dd 34%, #64d2da 52%, #a0e2d9 83%, #b5e5d6); }
+  .aero-world::before {
+    content: '';
+    position: absolute;
+    top: calc(102px - 5svh);
+    width: 100%;
+    height: clamp(245px, 40svh, 380px);
+    background: url('/images/aero-hero.webp') 80% center / cover no-repeat;
+    mask-image: linear-gradient(transparent, #000 10% 83%, transparent);
+  }
+}
+
+.water-glints { position:absolute; inset:0; pointer-events:none; }
+.water-glints i { position:absolute; left:83%; top:25%; width:10px; height:10px; clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,42% 59%,0 50%,42% 41%); background:#fff; animation:water-glint 7s ease-in-out infinite; }
+.water-glints i:nth-child(2) { top:66%; left:64%; width:7px; height:7px; animation-delay:-4s; }
+.water-glints i:nth-child(3) { top:73%; left:91%; width:8px; height:8px; animation-delay:-1s; }
+@keyframes water-glint { 0%,40%,100% {opacity:.12; transform:scale(.6);} 58%{opacity:.85; transform:scale(1.06);} 77%{opacity:.22;} }
+[data-paused="true"] .water-glints i { animation-play-state:paused; }
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce){.water-glints { display:none; }}
+.aero-world::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.028; background:url('/images/grain.png') repeat; mix-blend-mode:soft-light; }
