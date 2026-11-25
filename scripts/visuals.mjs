@@ -3,10 +3,7 @@ import sharp from "sharp";
 
 const profile = JSON.parse(await readFile(new URL("../app/profile.json", import.meta.url), "utf8"));
 const escape = text => text.replace(/[<>&"']/g, c => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&apos;" }[c]));
-const source = "public/images/aero-hero.webp";
-const orb = await sharp(source).extract({left:948,top:165,width:544,height:544}).resize(90,90).toBuffer();
-const mask = Buffer.from('<svg width="90" height="90"><circle cx="45" cy="45" r="44.7" fill="white"/></svg>');
-await sharp(orb).composite([{input:mask,blend:"dest-in"}]).png().toFile("public/orb.png");
+const source = "public/images/biki-hero.webp";
 const plaque = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect x="52" y="110" width="550" height="400" rx="32" fill="#f5feff" fill-opacity=".95" stroke="white" stroke-width="3"/>
   <rect x="94" y="158" width="198" height="33" rx="17" fill="#173c55"/>

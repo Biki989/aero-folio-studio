@@ -2,10 +2,11 @@
 
 import { useMotionPreference } from "./useMotionPreference";
 
-import { useState, type KeyboardEvent, type PointerEvent } from "react";
+import ModelView from "./ModelView";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Activity, AudioLines, Braces, CircleDot, Database, FileText, GitBranch, Layers3, Radar, ScanLine, Sparkles } from "lucide-react";
+import { Activity, AudioLines, Braces, CircleDot, Database, Box, GitBranch, Layers3, ScanLine, Sparkles } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ProjectDialog";
 import "./Projects.css";
 
@@ -22,55 +23,107 @@ type Project = {
   approach: string;
   result: string;
   pipeline: [string, string, string];
-  evaluation: [string, string];
+  repo: string;
+  caption: string;
 };
 
-// Illustrative content. Replace these records with your own projects and verified results.
 const projects: Project[] = [
   {
-    key: "atlas", title: "Atlas Search", category: "Language AI",
-    summary: "A semantic search concept for finding the right passage in a library of technical documents.",
-    metric: "Recall@k", stack: ["Python", "Sentence Transformers", "FAISS"],
-    cover: "atlas", alt: "A blue glass sphere encasing an interconnected network of polished nodes.",
-    problem: "How can a reader find relevant documentation when their question uses different words from the source?",
-    approach: "Split documents into passages, embed each passage, and retrieve nearby vectors. Preserve source references so readers can inspect the original context.",
-    result: "[Add measured recall@k and compare it with a keyword-search baseline on the same query set.]",
-    pipeline: ["Source passages", "Text embeddings", "Ranked matches"],
-    evaluation: ["Retrieval quality", "Compare top-k matches against a hand-labeled set of relevant passages."],
+    "key": "mri",
+    "title": "Brain MRI & Explainable AI",
+    "category": "Medical imaging",
+    "summary": "A PyTorch pipeline that classifies and segments lower-grade gliomas and shows which regions influenced a prediction.",
+    "metric": "Grad-CAM",
+    "stack": [
+      "PyTorch",
+      "MONAI",
+      "OpenCV"
+    ],
+    "cover": "mri",
+    "alt": "Brain MRI & Explainable AI 3D miniature",
+    "repo": "https://github.com/Biki989/MRI-Brain-Tumour-Detection",
+    "problem": "How can a reviewer see both the tumour region and the evidence behind a classification?",
+    "approach": "Split the MRI dataset by patient, train classification and segmentation ensembles, and visualize their decisions with Grad-CAM.",
+    "result": "The pipeline produces class predictions, segmentation masks, and evidence maps for visual review.",
+    "pipeline": [
+      "MRI slices",
+      "Ensemble inference",
+      "Masks & heatmaps"
+    ],
+    "caption": "Grad-CAM output from the project repository."
   },
   {
-    key: "prism", title: "Prism Vision", category: "Computer vision",
-    summary: "A visual inspection concept that draws attention to surface defects on manufactured parts.",
-    metric: "Precision", stack: ["PyTorch", "OpenCV", "ONNX"],
-    cover: "prism", alt: "A spring-green optical sphere with a nested lens and metallic focus marks.",
-    problem: "Small defects can be difficult to spot across thousands of inspection images with changing lighting.",
-    approach: "Standardize lighting, train a patch-level visual classifier, and overlay the model’s suspected regions for a human reviewer.",
-    result: "[Add precision and recall on held-out production batches, along with representative failure cases.]",
-    pipeline: ["Inspection image", "Patch classifier", "Review overlay"],
-    evaluation: ["Defect precision", "Inspect false positives and missed defects across distinct production batches."],
+    "key": "food",
+    "title": "Food Detection & Nutrient Analysis",
+    "category": "Applied AI",
+    "summary": "A food analysis application that accepts a meal photograph or a text description and returns nutritional information.",
+    "metric": "Image + text",
+    "stack": [
+      "Python",
+      "Generative AI",
+      "Web app"
+    ],
+    "cover": "food",
+    "alt": "Food Detection & Nutrient Analysis 3D miniature",
+    "repo": "https://github.com/Biki989/Food_Detection",
+    "problem": "How can a user explore the nutritional content of a meal from an image or a short description?",
+    "approach": "Use the submitted image or description to identify foods and organize nutritional estimates, allergen flags, and recommendations.",
+    "result": "The app presents a meal-level nutritional summary and highlights possible allergens.",
+    "pipeline": [
+      "Meal input",
+      "Food analysis",
+      "Nutrient summary"
+    ],
+    "caption": "Illustrative food photography referenced by the application."
   },
   {
-    key: "signal", title: "Signal Current", category: "Audio intelligence",
-    summary: "An audio tagging concept for organizing field recordings by the sounds they contain.",
-    metric: "Macro F1", stack: ["librosa", "PyTorch", "FastAPI"],
-    cover: "signal", alt: "A transparent turquoise orb filled with a ribbon of waveforms.",
-    problem: "Unlabeled recordings can contain several overlapping sounds, making large audio collections hard to browse.",
-    approach: "Convert clips to log-mel spectrograms, predict overlapping sound tags, and expose timestamped suggestions for a reviewer.",
-    result: "[Add per-class F1 and macro F1 from a location-disjoint evaluation split.]",
-    pipeline: ["Audio windows", "Spectrograms", "Sound tags"],
-    evaluation: ["Balanced tagging", "Measure macro F1 to give rare sounds the same weight as common ones."],
+    "key": "attendance",
+    "title": "QR & Face Attendance",
+    "category": "Computer vision",
+    "summary": "A dual-authentication attendance system combining a QR pass with browser-based face recognition.",
+    "metric": "Dual authentication",
+    "stack": [
+      "face-api.js",
+      "JavaScript",
+      "Docker"
+    ],
+    "cover": "attendance",
+    "alt": "QR & Face Attendance 3D miniature",
+    "repo": "https://github.com/Biki989/QR-Attendance",
+    "problem": "How can an attendance system associate a check-in with both a registered pass and its owner?",
+    "approach": "Combine QR scanning and client-side facial recognition, then record verified check-ins for the administrator.",
+    "result": "An administrative dashboard brings attendance records and user management into one place.",
+    "pipeline": [
+      "QR pass",
+      "Face check",
+      "Attendance record"
+    ],
+    "caption": "Application screenshot from the attendance repository."
   },
   {
-    key: "orbit", title: "Orbit Monitor", category: "MLOps",
-    summary: "A monitoring concept that helps a team recognize changes in its model’s incoming data.",
-    metric: "Alert latency", stack: ["Evidently", "Python", "DuckDB"],
-    cover: "orbit", alt: "A clear blue sphere with three fine metal orbits around an azure core.",
-    problem: "Changes in live input data can go unnoticed between model releases.",
-    approach: "Track feature distributions against a reference window, group related changes, and surface them together with example records for investigation.",
-    result: "[Add alert latency and false-alert counts from a replay of known distribution changes.]",
-    pipeline: ["Input events", "Drift checks", "Review alerts"],
-    evaluation: ["Detection delay", "Replay timestamped shifts and measure the time from each shift to its first alert."],
-  },
+    "key": "freight",
+    "title": "Invoice Flagging & Freight Prediction",
+    "category": "Logistics ML",
+    "summary": "A logistics dashboard for estimating freight charges and flagging suspicious invoices during procurement review.",
+    "metric": "Regression + classification",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Flask"
+    ],
+    "cover": "freight",
+    "alt": "Invoice Flagging & Freight Prediction 3D miniature",
+    "repo": "https://github.com/Biki989/Invoice_flagging_prediction",
+    "problem": "Which invoices need review, and what freight cost is reasonable for a given invoice?",
+    "approach": "Compare freight regression models, train a random forest to classify anomalies, and combine its prediction with checks for impossible values.",
+    "result": "The Flask app returns a freight estimate and flags invoices for further review.",
+    "pipeline": [
+      "Invoice fields",
+      "Model & rules",
+      "Review decision"
+    ],
+    "caption": "Analysis plot from the freight project notebook."
+  }
 ];
 
 const particles = [
@@ -91,38 +144,46 @@ function ProjectCover({ project, featured = false }: { project: Project; feature
         {particles.map(({left, size, delay}) => <i key={left} style={{left, width: size, height: size, animationDelay: delay}} />)}
       </div>
       {featured && <span className="aw-featured"><Sparkles size={13} aria-hidden="true" />Featured project</span>}
-      <span className="aw-metric" title={`Evaluation metric: ${project.metric}`}><Activity size={13} aria-hidden="true" />{project.metric}</span>
+      <span className="aw-metric" title={project.metric}><Activity size={13} aria-hidden="true" />{project.metric}</span>
     </div>
   );
 }
 
 function ProjectGallery({ project }: { project: Project }) {
   const [view, setView] = useState(0);
-  const names = ["Concept", "Pipeline", "Evaluation"];
+  const names = ["3D model", "Pipeline", "Reference"];
 
   return (
     <div className="aw-gallery">
       <div className="aw-gallery-heading">
-        <h3>Gallery</h3>
+        <h3>Project studio</h3>
         <div className="aw-view-switch" role="group" aria-label="Gallery view">
           {names.map((name, i) => <button key={name} type="button" aria-pressed={view === i} onClick={() => setView(i)}>{name}</button>)}
         </div>
       </div>
       <div className="aw-gallery-view" aria-live="polite">
-        {view === 0 && <ProjectCover project={project} />}
+        {view === 0 && <ModelView name={project.key} label={project.alt}/>}
         {view === 1 && <div className={`aw-pipeline aw-tone-${project.key}`}>
           {project.pipeline.map((label, i) => {
             const Icon = [Database, GitBranch, Layers3][i];
             return <div className="aw-pipeline-node" key={label}><span><Icon size={23} strokeWidth={1.5} aria-hidden="true" /></span><strong>{label}</strong></div>;
           })}
         </div>}
-        {view === 2 && <div className={`aw-evaluation aw-tone-${project.key}`}><Radar size={38} strokeWidth={1.4} aria-hidden="true" /><div><h4>{project.evaluation[0]}</h4><p>{project.evaluation[1]}</p></div></div>}
+        {view === 2 && <figure className="project-reference"><Image src={`/work/${project.key}-reference.webp`} width={760} height={420} alt={project.caption}/><figcaption>{project.caption}</figcaption></figure>}
       </div>
     </div>
   );
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const [open,setOpen] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (index !== 0) return;
+    const inspect = () => { opener.current = document.activeElement as HTMLElement; setOpen(true); };
+    window.addEventListener("portfolio:inspect",inspect);
+    return () => window.removeEventListener("portfolio:inspect",inspect);
+  },[index]);
   const reduce = useMotionPreference();
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -139,7 +200,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <motion.article className={`aw-card aw-card--${layout} aero-glass`} onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0); }}
         style={{ rotateX, rotateY, transformPerspective: 1400 }}
         initial={false} whileInView={reduce ? undefined : { y: [8, 0], opacity: [.94, 1] }} viewport={{ once: true, amount: .15 }} transition={{ duration: .55 }}>
@@ -149,22 +210,23 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
           <ul className="aw-tags" aria-label="Project technologies">{project.stack.map(tag => <li key={tag}>{tag}</li>)}</ul>
-          <DialogTrigger asChild><button data-aw-trigger type="button" className="aw-study-btn" aria-label={`View case study for ${project.title}`}><FileText size={15} aria-hidden="true" />View case study</button></DialogTrigger>
+          <DialogTrigger asChild><button data-aw-trigger type="button" className="aw-study-btn" aria-label={`Explore 3D case study for ${project.title}`}><Box size={15} aria-hidden="true" />Explore in 3D</button></DialogTrigger>
         </div>
       </motion.article>
-      <DialogContent>
+      <DialogContent onCloseAutoFocus={event=>{if(opener.current){event.preventDefault();opener.current.focus();opener.current=null;}}}>
         <div className="aw-dialog-head">
           <span className="aw-category"><Icon size={14} aria-hidden="true" />{project.category}</span>
           <DialogTitle>{project.title}</DialogTitle>
           <DialogDescription>{project.summary}</DialogDescription>
         </div>
+        <ProjectGallery project={project} />
         <div className="aw-details">
           <section><h3>Problem</h3><p>{project.problem}</p></section>
           <section><h3>Approach</h3><p>{project.approach}</p></section>
           <section><h3>Stack</h3><ul className="aw-tags">{project.stack.map(tag => <li key={tag}>{tag}</li>)}</ul></section>
           <section><h3>Results</h3><p className="aw-placeholder">{project.result}</p></section>
         </div>
-        <ProjectGallery project={project} />
+        <div className="case-links"><a href={project.repo} target="_blank" rel="noopener noreferrer">GitHub repository</a>{project.key==="freight" && <a href="https://invoice-flagging.vercel.app/" target="_blank" rel="noopener noreferrer">Live application</a>}</div>
       </DialogContent>
     </Dialog>
   );
@@ -188,7 +250,7 @@ export default function Projects() {
     <section id="work" className="aw-work" aria-labelledby="aw-work-title">
       <div className="section-shell">
         <header className="aw-heading"><h2 id="aw-work-title" className="heading-solid">Selected <em>work.</em></h2>
-          <p>Four case-study templates exploring search, vision, audio, and model monitoring.</p></header>
+          <p>Rotate a project miniature, explore the workflow, and inspect images from the original work.</p></header>
         <div className="aw-grid" onKeyDown={moveFocus}>{projects.map((project, index) => <ProjectCard key={project.key} project={project} index={index} />)}</div>
       </div>
     </section>

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title,
   description: profile["[YOUR BIO]"],
   icons: { icon: "/orb.png" },
-  openGraph: { title, description: profile["[YOUR BIO]"], type: "website", images: [{url: "/social-preview.jpg", width: 1200, height: 630, alt: "Biki Kalita's portfolio with a glass orb over turquoise water"}] },
+  openGraph: { title, description: profile["[YOUR BIO]"], type: "website", images: [{url: "/social-preview.jpg", width: 1200, height: 630, alt: "Biki Kalita's portfolio with a sculptural glass portrait over turquoise water"}] },
   twitter: { card: "summary_large_image", title, images: ["/social-preview.jpg"] }
 };
 export const viewport: Viewport = { themeColor: "#1b92ca", width: "device-width", initialScale: 1 };

@@ -9,18 +9,14 @@ export const skills = [
   { name: "scikit-learn", Icon: BrainCircuit, color: "#a96015", tint: "#ffdd9d" },
   { name: "Docker", Icon: Container, color: "#1675a6", tint: "#9de4ff" },
   { name: "NumPy", Icon: Boxes, color: "#39779c", tint: "#a2caff" },
-  { name: "MLflow", Icon: Workflow, color: "#34784c", tint: "#b7ebbe" },
+  { name: "OpenCV", Icon: Workflow, color: "#34784c", tint: "#b7ebbe" },
   { name: "Pandas", Icon: Activity, color: "#6f5899", tint: "#c7bcea" },
 ] as const;
 
 export const categories = [
   { name: "Programming", Icon: Binary, tools: ["Python", "SQL", "NumPy", "Pandas"] },
   { name: "Machine learning", Icon: BrainCircuit, tools: ["PyTorch", "scikit-learn", "Transformers"] },
-  { name: "MLOps", Icon: Workflow, tools: ["Docker", "MLflow", "GitHub Actions"] },
+  { name: "MLOps", Icon: Workflow, tools: ["Docker", "OpenCV", "AWS"] },
 ] as const;
 
-export const technologies = [
-  "Python", "PyTorch", "SQL", "scikit-learn", "Docker", "NumPy", "MLflow", "Pandas",
-  "Git", "Jupyter", "Polars", "FastAPI", "ONNX", "PostgreSQL", "DVC", "Airflow",
-  "GitHub Actions", "Transformers", "Matplotlib", "pytest",
-];
+export const technologies = ["Python", "C++", "Java", "SQL", "PyTorch", "TensorFlow", "MONAI", "OpenCV", "scikit-learn", "Hugging Face", "Flask", "FastAPI", "Streamlit", "MongoDB", "Git", "Docker", "Kubernetes", "AWS", "NumPy", "Pandas"] as const;

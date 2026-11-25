@@ -4,15 +4,15 @@ import { useMotionPreference } from "./useMotionPreference";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MotionConfig, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { Aperture, ArrowUpToLine, BriefcaseBusiness, ChevronDown, Code2, FolderOpen, Layers3, Mail, Moon, Mouse, Orbit, Pause, Play, Sparkle, Sun, UserRound } from "lucide-react";
+import { Aperture, ArrowUpToLine, BriefcaseBusiness, ChevronDown, Code2, FolderOpen, Layers3, Mail, Moon, Mouse, Box, FileDown, Sparkle, Sun } from "lucide-react";
 import profile from "../profile.json";
-import HeroScene from "./HeroScene";
+import ModelView from "./ModelView";
 import AboutSkills from "./AboutSkills";
 import Projects, { projectCount } from "./Projects";
 import { categories, skills } from "./toolkit";
 import Contact from "./Contact";
 
-const pages = ["Home", "About", "Skills", "Work", "Contact"];
+const pages = ["Home", "Work", "About", "Skills", "Contact"];
 const stats = [
   { value: String(projectCount).padStart(2, "0"), label: "Projects", Icon: FolderOpen, href: "#work" },
   { value: String(skills.length).padStart(2, "0"), label: "Core skills", Icon: Code2, href: "#skills" },
@@ -69,35 +69,27 @@ function Navigation({ active, toggle, twilight }: { active: string; toggle: () =
   </header>;
 }
 
-function Hero({ paused, toggleMotion }: { paused:boolean; toggleMotion:() => void }) {
+function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const [manualLive, setManualLive] = useState(false);
-  const [loading, setLoading] = useState(false);
-  useEffect(() => {
-    const available = () => setManualLive(true);
-    const ready = () => { setLoading(false); setManualLive(false); };
-    window.addEventListener("aero:live-available", available);
-    window.addEventListener("aero:scene-ready", ready);
-    window.addEventListener("aero:scene-unavailable", ready);
-    return () => { window.removeEventListener("aero:live-available",available); window.removeEventListener("aero:scene-ready",ready); window.removeEventListener("aero:scene-unavailable",ready); };
-  }, []);
+  const [live,setLive] = useState(false);
   const reduce = useMotionPreference();
   const { scrollYProgress } = useScroll({target:ref, offset:["start start","end start"]});
   const lift = useTransform(scrollYProgress,[0,1],[0,-32]);
   const scale = useTransform(scrollYProgress,[0,0.95],[1,0.982]);
   const filter = useTransform(scrollYProgress,[0,0.85],["blur(0px)","blur(1.8px)"]);
   return <section id="home" ref={ref} className="hero" aria-labelledby="hero-title">
+    <div className={"biki-stage"+(live?" live":"")}>{live && <div className="portrait-stage"><ModelView name="portrait" label="Biki Kalita in a sculptural glass portrait frame" portrait/></div>}</div>
     <div className="hero-inner">
-      <motion.article className="hero-plaque aero-glass" style={reduce || paused ? {} : { y:lift, scale, filter }}>
+      <motion.article className="hero-plaque aero-glass" style={reduce ? {} : { y:lift, scale, filter }}>
         <motion.div initial={reduce ? false : {y:8}} animate={{y:0}} transition={{duration:0.66}}>
           <div className="hero-topline"><span className="role-badge"><i aria-hidden="true" /> Open to roles</span>
           <span className="hero-gleams" aria-hidden="true"><Sparkle size={21}/><Sparkle size={9}/></span></div>
-          <h1 className="heading-solid" id="hero-title">Hi, I’m {profile["[YOUR FIRST NAME]"]}.<em>{profile["[YOUR ROLE]"]}.</em></h1>
+          <h1 className="heading-solid" id="hero-title">{profile["[YOUR NAME]"]}<em>{profile["[YOUR ROLE]"]}.</em></h1>
           <p className="hero-intro">{profile["[YOUR BIO]"]}</p>
           <div className="hero-actions">
-            <a className="glossy-btn blue-btn" href="#work"><BriefcaseBusiness size={17}/><span className="work-label">View my work</span><span className="short-work-label">My work</span></a>
-            <a className="glossy-btn green-btn" href="#about"><UserRound size={16}/>About me</a>
-            <a className="glossy-btn white-btn" href="#contact"><Mail size={16}/>Contact</a>
+            <button className="glossy-btn blue-btn" aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event("portfolio:inspect"))}><Box size={16}/>Explore in 3D</button>
+            <a className="glossy-btn green-btn" href="#work"><BriefcaseBusiness size={16}/>Projects</a>
+            <a className="glossy-btn white-btn" href="/Biki-Kalita-Resume.pdf" download><FileDown size={16}/>Résumé</a>
           </div>
           <div className="hero-stats">
             {stats.map(({ value,label,Icon,href }) => <a className="hero-stat" key={label} href={href}><div className="stat-top"><strong>{value}</strong><Icon size={19} strokeWidth={1.65}/></div><span>{label}</span></a>)}
@@ -106,13 +98,9 @@ function Hero({ paused, toggleMotion }: { paused:boolean; toggleMotion:() => voi
       </motion.article>
     </div>
     <div className="hero-bottom">
-      <span className="folio-mark"><span/>Personal portfolio</span>
-      <a className="scroll-cue" href="#about"><span className="scroll-icon"><Mouse size={16}/></span>Scroll to explore<ChevronDown size={12}/></a>
-      {manualLive && !reduce ? <button className="scene-control" type="button" disabled={loading} onClick={() => {
-        setLoading(true); window.dispatchEvent(new Event("aero:enable-live"));
-      }}><Orbit size={16}/>{loading ? "Starting 3D…" : "Enable live 3D"}</button> : <button className="scene-control" disabled={!!reduce} type="button" onClick={toggleMotion} aria-label={paused ? "Play scene animation" : "Pause scene animation"} aria-pressed={paused}>
-        <Orbit size={15} aria-hidden="true"/><span>{reduce ? "Still scene" : "Scene motion"}</span><i/>{paused ? <Play size={13}/> : <Pause size={13}/>}
-      </button>}
+      <span className="folio-mark"><span/>AI research &amp; computer vision</span>
+      <a className="scroll-cue" href="#work"><span className="scroll-icon"><Mouse size={16}/></span>Scroll to projects<ChevronDown size={12}/></a>
+      <button className="scene-control" type="button" onClick={()=>setLive(!live)} aria-pressed={live}><Box size={15}/>{live?"Close 3D portrait":"View 3D portrait"}</button>
     </div>
   </section>;
 }
@@ -129,9 +117,9 @@ function Footer() {
 export default function Portfolio() {
   const [active, setActive] = useState("home");
   const [twilight, setTwilight] = useState(false);
-  const [manualPause, setPause] = useState(false);
+
   const reduced = useMotionPreference();
-  const paused = manualPause || !!reduced;
+  const paused = !!reduced;
   const { scrollYProgress } = useScroll();
   useEffect(() => {
     const remembered = localStorage.getItem("aero-theme") === "twilight";
@@ -164,12 +152,12 @@ export default function Portfolio() {
   return <MotionConfig reducedMotion={paused ? "always":"user"}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     <motion.div className="scroll-progress" style={{ scaleX:scrollYProgress }} />
-    <div className="scene-backdrop"><HeroScene /></div>
+
     <Navigation active={active} twilight={twilight} toggle={changeTheme}/>
     <main id="main-content">
-      <Hero paused={paused} toggleMotion={()=>setPause(!manualPause)}/>
+      <Hero/>
       <div className="content-sections" style={{"--section-start":"#e0f5fa"} as CSSProperties}>
-        <AboutSkills/><Projects/><Contact/>
+        <Projects/><AboutSkills/><Contact/>
       </div>
     </main>
     <div className="footer-boundary"><Footer/></div><Cursor/>

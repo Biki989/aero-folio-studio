@@ -2,13 +2,14 @@
 
 import { useMotionPreference } from "./useMotionPreference";
 
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
   Component, useCallback, useEffect, useRef, useState, useSyncExternalStore,
   type CSSProperties, type ReactNode,
 } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Compass, Focus, MapPin, Quote } from "lucide-react";
+import { Compass, Focus, MapPin } from "lucide-react";
 import { categories, skills, technologies } from "./toolkit";
 import StudyArt from "./StudyArt";
 import "./study-sections.css";
@@ -146,20 +147,20 @@ export default function AboutSkills() {
   return (
     <>
       <Section id="about">
-        <Heading title="A little" emphasis="about me.">My background, interests, and the work I want to do next.</Heading>
+        <Heading title="A little" emphasis="about me.">I study Computer Science and Engineering at Barak Valley Engineering College, ASTU (2024–2028). My work spans medical imaging, applied machine learning, and public technology in Assam.</Heading>
         <div className="as-about-grid">
           <Study kind="about" />
           <div className="as-about-content">
-            <blockquote className="as-quote aero-glass">
-              <Quote size={28} aria-hidden="true" strokeWidth={1.6} />
-              <p>[YOUR BIO]</p>
-              <cite>[YOUR NAME]</cite>
-            </blockquote>
+            <div className="as-quote aero-glass">
+              <Image className="bio-portrait" src="/images/biki-portrait.webp" alt="Biki Kalita" width={68} height={68}/>
+              <p>From research to practical AI systems.</p>
+              <span>Biki Kalita · Machine Learning Engineer</span>
+            </div>
             <dl className="as-facts">
               {[
-                { label: "Location", value: "[YOUR LOCATION]", Icon: MapPin },
-                { label: "Focus", value: "[YOUR FOCUS]", Icon: Focus },
-                { label: "Role", value: "[YOUR ROLE]", Icon: Compass },
+                { label: "Location", value: "Assam, India", Icon: MapPin },
+                { label: "Focus", value: "Explainable AI", Icon: Focus },
+                { label: "Role", value: "ML Engineer", Icon: Compass },
               ].map(({ label, value, Icon }) => (
                 <div key={label} className="aero-glass">
                   <dt><Icon size={15} aria-hidden="true" />{label}</dt><dd>{value}</dd>
@@ -168,9 +169,15 @@ export default function AboutSkills() {
             </dl>
           </div>
         </div>
+        <div className="resume-records" aria-label="Experience">
+          <article className="aero-glass"><small>July 2026</small><h3>Technical Intern</h3><strong>DITEC, Government of Assam</strong><p>Prototyped tourism booking flows, built attendance and email request tools, and created Tableau dashboards.</p></article>
+          <article className="aero-glass"><small>July 2026</small><h3>Academic Intern</h3><strong>TIH, IIT Guwahati</strong><p>Developed a capstone on brain tumour classification and segmentation using explainable AI.</p></article>
+          <article className="aero-glass"><small>January–March 2026</small><h3>Chief Technical Officer</h3><strong>Ecognix Technologies</strong><p>Led software architecture and product development, including backend services, REST APIs, and deployment workflows.</p></article>
+        </div>
+        <p className="case-links"><a href="https://pwskills.com/learn/certificate/35c11be6-a34a-46c2-ae79-9941065da78a/">Generative AI for All · PW Skills, April 2026</a></p>
       </Section>
       <Section id="skills">
-        <Heading title="Skills in" emphasis="orbit.">An example stack for training models, working with data, and running systems in production.</Heading>
+        <Heading title="Skills in" emphasis="orbit.">The tools I use to prepare data, train models, and bring them into applications.</Heading>
         <Study kind="skills" />
         <TechMarquee />
         <div className="as-category-grid">

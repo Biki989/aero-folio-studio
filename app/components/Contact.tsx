@@ -8,11 +8,11 @@ import { BriefcaseBusiness, Check, CheckCheck, Download, Github, Linkedin, Mail,
 import "./Contact.css";
 
 const contact = {
-  email: "[YOUR EMAIL]",
-  location: "[YOUR LOCATION]",
+  email: "bikikalitaxtra@gmail.com",
+  location: "Assam, India",
   availability: "Open to roles",
-  github: "[YOUR GITHUB URL]",
-  linkedin: "[YOUR LINKEDIN URL]",
+  github: "https://github.com/Biki989",
+  linkedin: "https://www.linkedin.com/in/biki-kalita-1b9807394",
 };
 const profiles = [
   { name: "GitHub", target: contact.github, Icon: Github },
@@ -135,17 +135,18 @@ export default function Contact() {
                   onInput={event => event.currentTarget.setCustomValidity("")} />
               </label>
               <div className="contact-submit-row">
-                <button type="submit" className="contact-submit"><Send aria-hidden="true" size={16} />Prepare inquiry</button>
-                <span>Creates a downloadable brief.</span>
+                <button type="submit" className="contact-submit"><Send aria-hidden="true" size={16} />Prepare email draft</button>
+                <span>Review in your email app.</span>
               </div>
             </form>
             {inquiry && (
               <div className="contact-success">
                 <span className="contact-success-mark"><CheckCheck size={30} aria-hidden="true" /></span>
                 <h3 tabIndex={-1} ref={element => element?.focus({ preventScroll: true })}>Your inquiry is ready.</h3>
-                <p>Your details are ready to download and share.</p>
+                <p>Open your email draft to review it and send it to Biki.</p>
                 <div className="contact-success-actions">
-                  <button type="button" className="contact-submit" onClick={downloadBrief}><Download size={16} aria-hidden="true" />Download brief</button>
+                  <a className="contact-submit" href={`mailto:${contact.email}?subject=${encodeURIComponent(inquiry.projectType+" inquiry from "+inquiry.name)}&body=${encodeURIComponent(inquiry.message+"\n\n"+inquiry.name+"\n"+inquiry.email)}`}><Mail size={16}/>Open email draft</a>
+                  <button type="button" className="contact-edit" onClick={downloadBrief}><Download size={16} aria-hidden="true" />Download brief</button>
                   <button type="button" className="contact-edit" onClick={() => {
                     setInquiry(null);
                     requestAnimationFrame(() => firstField.current?.focus({ preventScroll: true }));
