@@ -210,10 +210,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
           <ul className="aw-tags" aria-label="Project technologies">{project.stack.map(tag => <li key={tag}>{tag}</li>)}</ul>
-          <DialogTrigger asChild><button data-aw-trigger type="button" className="aw-study-btn" aria-label={`Explore 3D case study for ${project.title}`}><Box size={15} aria-hidden="true" />Explore in 3D</button></DialogTrigger>
+          <DialogTrigger asChild><button data-aw-trigger onClick={event=>{opener.current=event.currentTarget;}} type="button" className="aw-study-btn" aria-label={`Explore 3D case study for ${project.title}`}><Box size={15} aria-hidden="true" />Explore in 3D</button></DialogTrigger>
         </div>
       </motion.article>
-      <DialogContent onCloseAutoFocus={event=>{if(opener.current){event.preventDefault();opener.current.focus();opener.current=null;}}}>
+      <DialogContent onCloseAutoFocus={event=>{if(opener.current){event.preventDefault();opener.current.focus({preventScroll:true});opener.current=null;}}}>
         <div className="aw-dialog-head">
           <span className="aw-category"><Icon size={14} aria-hidden="true" />{project.category}</span>
           <DialogTitle>{project.title}</DialogTitle>
