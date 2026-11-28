@@ -90,7 +90,7 @@ function Study({ kind }: { kind: "about" | "skills" }) {
   const live = !reduced && !failed && visible;
   return (
     <div className={`as-study as-study-${kind}`} ref={ref} role="img"
-      aria-label={kind === "about" ? "Six floating aqua glass sculptures" : `Skills in orbit: ${skills.map(skill => skill.name).join(", ")}`}>
+      aria-label={kind === "about" ? "Six floating aqua glass sculptures" : `Tools: ${skills.map(skill => skill.name).join(", ")}`}>
       <div className="as-orbital-guides" aria-hidden="true"><i/><i/></div>
       <div className="as-fallback" aria-hidden="true" style={{ opacity: live && ready ? 0 : 1 }}>
         {kind === "about" ? <StudyArt /> : <ToolkitArt />}
@@ -148,14 +148,14 @@ export default function AboutSkills() {
   return (
     <>
       <Section id="about">
-        <Heading title="A little" emphasis="about me.">I study Computer Science and Engineering at Barak Valley Engineering College, ASTU (2024–2028). My work spans medical imaging, applied machine learning, and public technology in Assam.</Heading>
+        <Heading title="About" emphasis="me">In July 2026 I worked on brain MRI scans at IIT Guwahati. At DITEC that same month, I prototyped a booking flow for the Assam Tourism Portal.</Heading>
         <div className="as-about-grid">
           <Study kind="about" />
           <div className="as-about-content">
             <div className="as-quote aero-glass">
               <Image className="bio-portrait" src="/images/biki-portrait.webp" alt="Biki Kalita" width={800} height={1000} sizes="(max-width: 660px) 33vw, 15vw"/>
-              <div><p>From research to practical AI systems.</p>
-                <span>Biki Kalita · Machine Learning Engineer</span></div>
+              <div><p>Biki Kalita</p>
+                <span>B.Tech in Computer Science and Engineering, Barak Valley Engineering College, ASTU (2024–2028).</span></div>
             </div>
             <dl className="as-facts">
               {[
@@ -178,7 +178,7 @@ export default function AboutSkills() {
         <p className="case-links"><a href="https://pwskills.com/learn/certificate/35c11be6-a34a-46c2-ae79-9941065da78a/">Generative AI for All · PW Skills, April 2026</a></p>
       </Section>
       <Section id="skills">
-        <Heading title="Skills in" emphasis="orbit.">The tools I use to prepare data, train models, and bring them into applications.</Heading>
+        <Heading title="Tools I" emphasis="use">Select a category to see a project where I used those tools.</Heading>
         <Study kind="skills" />
         <TechMarquee />
         <div className="as-category-grid">

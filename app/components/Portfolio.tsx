@@ -4,25 +4,19 @@ import { useMotionPreference } from "./useMotionPreference";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MotionConfig, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { Aperture, ArrowUpToLine, BriefcaseBusiness, ChevronDown, Code2, FolderOpen, Layers3, Mail, Moon, Mouse, Pause, Play, Box, FileDown, Sparkle, Sun } from "lucide-react";
+import { ArrowUpToLine, BriefcaseBusiness, ChevronDown, Mail, Moon, Mouse, Pause, Play, Box, FileDown, Sun } from "lucide-react";
 import profile from "../profile.json";
 import WaterScene from "./WaterScene";
 import AboutSkills from "./AboutSkills";
-import Projects, { projectCount } from "./Projects";
-import { categories, skills } from "./toolkit";
+import Projects from "./Projects";
 import Contact from "./Contact";
 
 const pages = ["Home", "Work", "About", "Skills", "Contact"];
-const stats = [
-  { value: String(projectCount).padStart(2, "0"), label: "Projects", Icon: FolderOpen, href: "#work" },
-  { value: String(skills.length).padStart(2, "0"), label: "Core skills", Icon: Code2, href: "#skills" },
-  { value: String(categories.length).padStart(2, "0"), label: "Focus areas", Icon: Layers3, href: "#skills" },
-];
 
 function OrbBrand({ footer = false }: {footer?: boolean}) {
-  return <a className={"brand" + (footer ? " brand-footer" : "")} href="#home" aria-label={profile["[YOUR NAME]"] + ", home"}>
+  return <a className={"brand" + (footer ? " brand-footer" : "")} href="#home" aria-label={profile.name + ", home"}>
     <span className="brand-orb" aria-hidden="true" />
-    <span>{profile["[YOUR NAME]"]}</span>
+    <span>{profile.name}</span>
   </a>;
 }
 
@@ -83,23 +77,19 @@ function Hero() {
     <div className="hero-inner">
       <motion.article className="hero-plaque aero-glass" style={reduce ? {} : { y:lift, scale, filter }}>
         <motion.div initial={reduce ? false : {y:8}} animate={{y:0}} transition={{duration:0.66}}>
-          <div className="hero-topline"><span className="role-badge"><i aria-hidden="true" /> Open to roles</span>
-          <span className="hero-gleams" aria-hidden="true"><Sparkle size={21}/><Sparkle size={9}/></span></div>
-          <h1 className="heading-solid" id="hero-title">{profile["[YOUR NAME]"]}<em>{profile["[YOUR ROLE]"]}.</em></h1>
-          <p className="hero-intro">{profile["[YOUR BIO]"]}</p>
+          <div className="hero-topline"><span className="role-badge"><i aria-hidden="true" /> Open to roles</span></div>
+          <h1 className="heading-solid" id="hero-title">{profile.name}<em>{profile.role}.</em></h1>
+          <p className="hero-intro">{profile.bio}</p>
           <div className="hero-actions">
-            <button className="glossy-btn blue-btn" aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event("portfolio:inspect"))}><Box size={16}/>Explore in 3D</button>
+            <button className="glossy-btn blue-btn" aria-haspopup="dialog" onClick={()=>window.dispatchEvent(new Event("portfolio:inspect"))}><Box size={16}/>MRI project</button>
             <a className="glossy-btn green-btn" href="#work"><BriefcaseBusiness size={16}/>Projects</a>
             <a className="glossy-btn white-btn" href="/Biki-Kalita-Resume.pdf" download><FileDown size={16}/>Résumé</a>
-          </div>
-          <div className="hero-stats">
-            {stats.map(({ value,label,Icon,href }) => <a className="hero-stat" key={label} href={href}><div className="stat-top"><strong>{value}</strong><Icon size={19} strokeWidth={1.65}/></div><span>{label}</span></a>)}
           </div>
         </motion.div>
       </motion.article>
     </div>
     <div className="hero-bottom">
-      <span className="folio-mark"><span/>AI research &amp; computer vision</span>
+      <span className="folio-mark"><span/>Assam, India</span>
       <a className="scroll-cue" href="#work"><span className="scroll-icon"><Mouse size={16}/></span>Scroll to projects<ChevronDown size={12}/></a>
       <button className="scene-control" type="button" onClick={()=>setWaterPaused(!stillWater)}>{stillWater ? <Play size={15}/> : <Pause size={15}/>} {stillWater ? "Play water" : "Pause water"}</button>
     </div>
@@ -108,8 +98,7 @@ function Hero() {
 
 function Footer() {
   return <footer className="footer"><div className="footer-inner">
-    <div className="footer-brand"><OrbBrand footer/><span>© 2026 {profile["[YOUR NAME]"]}</span></div>
-    <span className="footer-stack"><Aperture size={15}/>Built with Next.js &amp; Three.js</span>
+    <div className="footer-brand"><OrbBrand footer/><span>© 2026 {profile.name}</span></div>
     <nav className="footer-nav" aria-label="Footer navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
     <a className="back-up" href="#home" aria-label="Back to top" title="Back to top"><ArrowUpToLine size={17}/></a>
   </div></footer>;

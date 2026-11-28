@@ -6,7 +6,7 @@ import ModelView from "./ModelView";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { Activity, AudioLines, Braces, CircleDot, Database, Box, GitBranch, Layers3, ScanLine, Sparkles } from "lucide-react";
+import { Activity, AudioLines, Braces, CircleDot, Database, Box, GitBranch, Layers3, ScanLine } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./ProjectDialog";
 import "./Projects.css";
 
@@ -19,9 +19,8 @@ type Project = {
   stack: string[];
   cover: string;
   alt: string;
-  problem: string;
-  approach: string;
-  result: string;
+  noteTitle: string;
+  note: string;
   pipeline: [string, string, string];
   repo: string;
   caption: string;
@@ -32,7 +31,7 @@ const projects: Project[] = [
     "key": "mri",
     "title": "Brain MRI & Explainable AI",
     "category": "Medical imaging",
-    "summary": "A PyTorch pipeline that classifies and segments lower-grade gliomas and shows which regions influenced a prediction.",
+    "summary": "I trained a PyTorch pipeline to classify lower-grade gliomas and outline them on MRI slices.",
     "metric": "Grad-CAM",
     "stack": [
       "PyTorch",
@@ -42,21 +41,20 @@ const projects: Project[] = [
     "cover": "mri",
     "alt": "Brain MRI & Explainable AI 3D miniature",
     "repo": "https://github.com/Biki989/MRI-Brain-Tumour-Detection",
-    "problem": "How can a reviewer see both the tumour region and the evidence behind a classification?",
-    "approach": "Split the MRI dataset by patient, train classification and segmentation ensembles, and visualize their decisions with Grad-CAM.",
-    "result": "The pipeline produces class predictions, segmentation masks, and evidence maps for visual review.",
     "pipeline": [
       "MRI slices",
       "Ensemble inference",
       "Masks & heatmaps"
     ],
-    "caption": "Grad-CAM output from the project repository."
+    "caption": "Grad-CAM output from the project repository.",
+    "noteTitle": "Splitting the scans by patient",
+    "note": "I kept slices from each patient in the same dataset split. Alongside the predicted tumour mask, I plotted a Grad-CAM heatmap to see where the classifier was looking."
   },
   {
     "key": "food",
     "title": "Food Detection & Nutrient Analysis",
     "category": "Applied AI",
-    "summary": "A food analysis application that accepts a meal photograph or a text description and returns nutritional information.",
+    "summary": "Give the app a meal photo or describe the dish in a few words. It estimates nutrients and flags possible allergens.",
     "metric": "Image + text",
     "stack": [
       "Python",
@@ -66,21 +64,20 @@ const projects: Project[] = [
     "cover": "food",
     "alt": "Food Detection & Nutrient Analysis 3D miniature",
     "repo": "https://github.com/Biki989/Food_Detection",
-    "problem": "How can a user explore the nutritional content of a meal from an image or a short description?",
-    "approach": "Use the submitted image or description to identify foods and organize nutritional estimates, allergen flags, and recommendations.",
-    "result": "The app presents a meal-level nutritional summary and highlights possible allergens.",
     "pipeline": [
       "Meal input",
       "Food analysis",
       "Nutrient summary"
     ],
-    "caption": "Illustrative food photography referenced by the application."
+    "caption": "Illustrative food photography referenced by the application.",
+    "noteTitle": "Two ways to enter a meal",
+    "note": "A photo and a written description go through the same food identification step. The app groups the estimates by meal and lists any ingredients that may be allergens."
   },
   {
     "key": "attendance",
     "title": "QR & Face Attendance",
     "category": "Computer vision",
-    "summary": "A dual-authentication attendance system combining a QR pass with browser-based face recognition.",
+    "summary": "A QR pass and a face check record attendance. The face check runs in the browser.",
     "metric": "Dual authentication",
     "stack": [
       "face-api.js",
@@ -90,21 +87,20 @@ const projects: Project[] = [
     "cover": "attendance",
     "alt": "QR & Face Attendance 3D miniature",
     "repo": "https://github.com/Biki989/QR-Attendance",
-    "problem": "How can an attendance system associate a check-in with both a registered pass and its owner?",
-    "approach": "Combine QR scanning and client-side facial recognition, then record verified check-ins for the administrator.",
-    "result": "An administrative dashboard brings attendance records and user management into one place.",
     "pipeline": [
       "QR pass",
       "Face check",
       "Attendance record"
     ],
-    "caption": "Application screenshot from the attendance repository."
+    "caption": "Application screenshot from the attendance repository.",
+    "noteTitle": "Checking who holds the pass",
+    "note": "The QR code identifies the registered user. The browser checks their face before recording attendance. An administrator can then review check-ins and manage registrations."
   },
   {
     "key": "freight",
     "title": "Invoice Flagging & Freight Prediction",
     "category": "Logistics ML",
-    "summary": "A logistics dashboard for estimating freight charges and flagging suspicious invoices during procurement review.",
+    "summary": "A Flask dashboard estimates freight charges and flags invoices that need a second look.",
     "metric": "Regression + classification",
     "stack": [
       "Python",
@@ -114,15 +110,14 @@ const projects: Project[] = [
     "cover": "freight",
     "alt": "Invoice Flagging & Freight Prediction 3D miniature",
     "repo": "https://github.com/Biki989/Invoice_flagging_prediction",
-    "problem": "Which invoices need review, and what freight cost is reasonable for a given invoice?",
-    "approach": "Compare freight regression models, train a random forest to classify anomalies, and combine its prediction with checks for impossible values.",
-    "result": "The Flask app returns a freight estimate and flags invoices for further review.",
     "pipeline": [
       "Invoice fields",
       "Model & rules",
       "Review decision"
     ],
-    "caption": "Analysis plot from the freight project notebook."
+    "caption": "Analysis plot from the freight project notebook.",
+    "noteTitle": "Checking the invoice twice",
+    "note": "I compared regression models for the freight estimate. A random forest flags unusual invoices, and separate rules catch impossible field values."
   }
 ];
 
@@ -134,7 +129,7 @@ const particles = [
   { left: "93%", size: 6, delay: "-3s" },
 ];
 
-function ProjectCover({ project, featured = false }: { project: Project; featured?: boolean }) {
+function ProjectCover({ project }: { project: Project }) {
   return (
     <div className={`aw-cover aw-tone-${project.key}`}>
       <div className="aw-contours" aria-hidden="true" />
@@ -143,7 +138,6 @@ function ProjectCover({ project, featured = false }: { project: Project; feature
       <div className="aw-bubbles" aria-hidden="true">
         {particles.map(({left, size, delay}) => <i key={left} style={{left, width: size, height: size, animationDelay: delay}} />)}
       </div>
-      {featured && <span className="aw-featured"><Sparkles size={13} aria-hidden="true" />Featured project</span>}
       <span className="aw-metric" title={project.metric}><Activity size={13} aria-hidden="true" />{project.metric}</span>
     </div>
   );
@@ -156,7 +150,7 @@ function ProjectGallery({ project }: { project: Project }) {
   return (
     <div className="aw-gallery">
       <div className="aw-gallery-heading">
-        <h3>Project studio</h3>
+        <h3>Project views</h3>
         <div className="aw-view-switch" role="group" aria-label="Gallery view">
           {names.map((name, i) => <button key={name} type="button" aria-pressed={view === i} onClick={() => setView(i)}>{name}</button>)}
         </div>
@@ -210,7 +204,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <motion.article className={`aw-card aw-card--${layout} aero-glass`} onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0); }}
         style={{ rotateX, rotateY, transformPerspective: 1400 }}
         initial={false} whileInView={reduce ? undefined : { y: [26, 0], opacity: [.65, 1] }} viewport={{ once: true, amount: .15 }} transition={{ duration: .55 }}>
-        <ProjectCover project={project} featured={!index} />
+        <ProjectCover project={project} />
         <div className="aw-card-body">
           <span className="aw-category"><Icon size={14} strokeWidth={1.7} aria-hidden="true" />{project.category}</span>
           <h3>{project.title}</h3>
@@ -227,18 +221,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </div>
         <ProjectGallery project={project} />
         <div className="aw-details">
-          <section><h3>Problem</h3><p>{project.problem}</p></section>
-          <section><h3>Approach</h3><p>{project.approach}</p></section>
-          <section><h3>Stack</h3><ul className="aw-tags">{project.stack.map(tag => <li key={tag}>{tag}</li>)}</ul></section>
-          <section><h3>Results</h3><p className="aw-placeholder">{project.result}</p></section>
+          <section><h3>{project.noteTitle}</h3><p>{project.note}</p></section>
+          <section><h3>Tools</h3><ul className="aw-tags">{project.stack.map(tag => <li key={tag}>{tag}</li>)}</ul></section>
         </div>
         <div className="case-links"><a href={project.repo} target="_blank" rel="noopener noreferrer">GitHub repository</a>{project.key==="freight" && <a href="https://invoice-flagging.vercel.app/" target="_blank" rel="noopener noreferrer">Live application</a>}</div>
       </DialogContent>
     </Dialog>
   );
 }
-
-export const projectCount = projects.length;
 
 export default function Projects() {
   function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
@@ -255,8 +245,7 @@ export default function Projects() {
   return (
     <section id="work" className="aw-work" aria-labelledby="aw-work-title">
       <div className="section-shell">
-        <header className="aw-heading"><h2 id="aw-work-title" className="heading-solid">Selected <em>work.</em></h2>
-          <p>Rotate a project miniature, explore the workflow, and inspect images from the original work.</p></header>
+        <header className="aw-heading"><h2 id="aw-work-title" className="heading-solid">Selected <em>work</em></h2></header>
         <div className="aw-grid" onKeyDown={moveFocus}>{projects.map((project, index) => <ProjectCard key={project.key} project={project} index={index} />)}</div>
       </div>
     </section>

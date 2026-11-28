@@ -50,7 +50,7 @@
 [data-water-paused="true"] :is(.water-beads i,.water-landing i) { animation-play-state: paused; }
 @media (max-width: 1050px) and (min-width: 701px) { .water-studio { left: 76%; width: min(47vw, 75svh); } }
 @media (max-width: 700px) {
-  #home.hero { --scene-height: calc(108px + clamp(248px, 66vw, 364px)); padding-top: var(--scene-height); }
+  #home.hero { min-height: auto; --scene-height: calc(108px + clamp(248px, 66vw, 364px)); padding-top: var(--scene-height); }
   #home .biki-stage { height: calc(var(--scene-height) + 30px); background-size: 100% 100%; }
   #home { background: linear-gradient(#76d6e1 38%,#b0e6e7 73%,#c9eff0); }
   .water-studio { width: clamp(246px, 65vw, 362px); left: 50%; top: 108px; transform: translateX(-50%); }

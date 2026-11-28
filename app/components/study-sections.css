@@ -126,7 +126,7 @@
 .as-marquee-track { display: flex; width: max-content; animation: as-marquee 64s linear infinite; }
 .as-marquee-track > ul { display: flex; list-style: none; padding: .83rem 0; margin: 0; }
 .as-marquee li { display: flex; align-items: center; font-size: .875rem; font-weight: 570; white-space: nowrap; }
-.as-marquee li::after { content: "✦"; color: #288789; font-size: .68rem; padding-inline: 1.2rem; }
+.as-marquee li::after { content: "·"; color: #288789; font-size: .68rem; padding-inline: 1.2rem; }
 @keyframes as-marquee { to { transform: translateX(-50%); } }
 .as-marquee:hover .as-marquee-track { animation-play-state: paused; }
 .as-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }

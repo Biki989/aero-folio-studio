@@ -23,10 +23,8 @@ type Inquiry = { name: string; email: string; projectType: string; message: stri
 
 export default function Contact() {
   const reducedMotion = useMotionPreference();
-  const [selectedProfile, setSelectedProfile] = useState<string | null>(null);
   const [inquiry, setInquiry] = useState<Inquiry | null>(null);
   const firstField = useRef<HTMLInputElement>(null);
-  const profile = profiles.find(({ name }) => name === selectedProfile);
 
   function prepareInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,17 +68,16 @@ export default function Contact() {
         viewport={{ once: true }}
       >
         <div className="contact-intro">
-          <span className="contact-kicker"><Mail size={14} aria-hidden="true" /> Contact</span>
-          <h2 id="contact-heading" className="heading-solid">Let’s build <em>intelligent systems.</em></h2>
-          <p>Have a project in mind or a role to share? Tell me what you’re working on.</p>
+          <h2 id="contact-heading" className="heading-solid">Get in <em>touch</em></h2>
+          <p>I’m open to machine learning roles. Email me about a position or a question about one of my projects.</p>
         </div>
         <div className="contact-columns">
           <article className="contact-info aero-glass">
-            <h3>Get in touch</h3>
+            <h3>Contact details</h3>
             <dl className="contact-details">
               <div>
                 <dt><Mail aria-hidden="true" /><span>Email</span></dt>
-                <dd>{contact.email.startsWith("[") ? contact.email : <a href={`mailto:${contact.email}`}>{contact.email}</a>}</dd>
+                <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
               </div>
               <div>
                 <dt><MapPin aria-hidden="true" /><span>Location</span></dt>
@@ -94,22 +91,15 @@ export default function Contact() {
             <div className="contact-profiles">
               <span>Find me online</span>
               <div className="contact-icons">
-                {profiles.map(({ name, target, Icon }) => /^https?:\/\//i.test(target)
-                  ? <a key={name} href={target} aria-label={name}><Icon aria-hidden="true" size={19} /></a>
-                  : <button key={name} type="button" aria-label={`Show ${name} profile`} aria-expanded={selectedProfile === name}
-                      aria-controls="contact-profile-details" onClick={() => setSelectedProfile(selectedProfile === name ? null : name)}>
-                      <Icon aria-hidden="true" size={19} />
-                    </button>
-                )}
-              </div>
-              <div id="contact-profile-details" role="status">
-                {profile && <p>{profile.name} profile <strong>{profile.target}</strong></p>}
+                {profiles.map(({ name, target, Icon }) => (
+                  <a key={name} href={target} aria-label={name}><Icon aria-hidden="true" size={19}/></a>
+                ))}
               </div>
             </div>
           </article>
           <div className="contact-form-panel aero-glass">
             <form className="contact-form" hidden={!!inquiry} onSubmit={prepareInquiry}>
-              <h3>Start a conversation</h3>
+              <h3>Write to me</h3>
               <div className="contact-input-row">
                 <label>Your name
                   <input ref={firstField} name="name" autoComplete="name" placeholder="Full name" required maxLength={120}
@@ -120,7 +110,7 @@ export default function Contact() {
                 </label>
               </div>
               <fieldset>
-                <legend>What’s on your mind?</legend>
+                <legend>Subject</legend>
                 <div className="contact-radio-options">
                   {projectTypes.map((projectType, i) => (
                     <label key={projectType} className="contact-radio">
@@ -131,7 +121,7 @@ export default function Contact() {
                 </div>
               </fieldset>
               <label>Your message
-                <textarea name="message" placeholder="A little about your idea…" rows={4} required maxLength={6000}
+                <textarea name="message" rows={4} required maxLength={6000}
                   onInput={event => event.currentTarget.setCustomValidity("")} />
               </label>
               <div className="contact-submit-row">
@@ -142,8 +132,8 @@ export default function Contact() {
             {inquiry && (
               <div className="contact-success">
                 <span className="contact-success-mark"><CheckCheck size={30} aria-hidden="true" /></span>
-                <h3 tabIndex={-1} ref={element => element?.focus({ preventScroll: true })}>Your inquiry is ready.</h3>
-                <p>Open your email draft to review it and send it to Biki.</p>
+                <h3 tabIndex={-1} ref={element => element?.focus({ preventScroll: true })}>Your draft is ready</h3>
+                <p>Open the draft in your email app to review and send it.</p>
                 <div className="contact-success-actions">
                   <a className="contact-submit" href={`mailto:${contact.email}?subject=${encodeURIComponent(inquiry.projectType+" inquiry from "+inquiry.name)}&body=${encodeURIComponent(inquiry.message+"\n\n"+inquiry.name+"\n"+inquiry.email)}`}><Mail size={16}/>Open email draft</a>
                   <button type="button" className="contact-edit" onClick={downloadBrief}><Download size={16} aria-hidden="true" />Download brief</button>

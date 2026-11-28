@@ -18,14 +18,18 @@ const inter = localFont({
   display: "swap",
 });
 
-const title = profile["[YOUR NAME]"] + " · " + profile["[YOUR ROLE]"];
+const title = profile.name + " · " + profile.role;
+// Static exports need the deployment origin to build absolute social image URLs.
+const socialImage = process.env.SITE_URL
+  ? new URL("/social-preview.jpg", process.env.SITE_URL).href
+  : undefined;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aero-folio-studio.bikikalitaxtra.chatgpt.site"),
   title,
-  description: profile["[YOUR BIO]"],
+  description: profile.bio,
   icons: { icon: "/orb.png" },
-  openGraph: { title, description: profile["[YOUR BIO]"], type: "website", images: [{url: "/social-preview.jpg", width: 1200, height: 630, alt: "Biki Kalita's portfolio with a floating water sphere above a turquoise sea"}] },
-  twitter: { card: "summary_large_image", title, images: ["/social-preview.jpg"] }
+  openGraph: { title, description: profile.bio, type: "website", images: socialImage ? [{url: socialImage, width: 1200, height: 630, alt: "Biki Kalita's portfolio with a floating water sphere above a turquoise sea"}] : undefined },
+  twitter: { card: socialImage ? "summary_large_image" : "summary", title, images: socialImage ? [socialImage] : undefined }
 };
 export const viewport: Viewport = { themeColor: "#1b92ca", width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

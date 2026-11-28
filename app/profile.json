@@ -1,6 +1,5 @@
 {
-  "[YOUR NAME]": "Biki Kalita",
-  "[YOUR FIRST NAME]": "Biki",
-  "[YOUR ROLE]": "ML Engineer",
-  "[YOUR BIO]": "I build computer vision and explainable AI systems, from brain MRI segmentation to food recognition and nutrition analysis."
+  "name": "Biki Kalita",
+  "role": "ML Engineer",
+  "bio": "I work on computer vision in Assam. At IIT Guwahati, I trained models to find tumours in brain MRI scans and used heatmaps to see which regions influenced a prediction."
 }
