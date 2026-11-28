@@ -1,0 +1,59 @@
+#home .biki-stage {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden; background: #74cfee url('/images/biki-water.webp') center/100% 100% no-repeat;
+  filter: var(--scene-filter);
+}
+.water-studio {
+  position: absolute; top: 50%; left: 74%;
+  width: min(49vw, 78svh, 760px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  --water-poster: url('/images/water-sphere.webp');
+}
+.water-ball {
+  position: absolute; top: 6.5%; left: 6.5%; width: 87%; aspect-ratio: 1;
+  padding: 0; border: 0; border-radius: 50%; background: var(--water-poster) center/100% 100% no-repeat;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: none; cursor: grab; will-change: transform; isolation: isolate;
+}
+.water-ball:focus-visible { outline-offset: 1px; outline: 2px dashed #fff; }
+[data-rendered="true"] .water-ball { background: none; }
+.water-ball canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+[data-held="true"] .water-ball { cursor: grabbing; }
+.water-touch-ring { position: absolute; left: var(--touch-x,50%); top: var(--touch-y,50%); width: 38%; aspect-ratio: 1; opacity: 0; border: 1px solid #eeffff; border-radius: 50%; box-shadow: 0 0 4px #fff8,inset 0 0 4px #d0ffffa0; pointer-events: none; }
+.water-beads { pointer-events: none; position: absolute; inset: 0; }
+.water-beads i {
+  position: absolute; width: 7%; aspect-ratio: 1; background: var(--water-poster) center/contain;
+  animation: water-drift 5.6s ease-in-out infinite alternate; filter: drop-shadow(0 3px 2px #327f8e12);
+}
+.water-beads i:nth-child(1) { left: 12%; top: 17%; width: 6.8%; }
+.water-beads i:nth-child(2) { left: 8.2%; top: 27%; width: 2.4%; animation-delay: -3s; }
+.water-beads i:nth-child(3) { right: 1.5%; top: 42%; width: 8%; animation-delay: -1.7s; }
+.water-beads i:nth-child(4) { right: 4.5%; top: 56%; width: 3.3%; animation-delay: -4s; }
+.water-beads i:nth-child(5) { left: 17.5%; bottom: 11%; width: 3.8%; animation-delay: -2.8s; }
+.water-landing {
+  position: absolute; top: 91%; left: 50%; width: 76%; height: 7.4%; border-radius: 50%; pointer-events: none;
+  transform: translate(calc(-50% + var(--shadow-x,0px)), -50%) scale(var(--shadow-scale,1));
+  background: radial-gradient(ellipse at center,#12647c69 0,#2a7a956e 19%,#e0ffff57 44%,transparent 69%);
+  mix-blend-mode: multiply;
+}
+.water-landing i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #8cd4d8; box-shadow: 0 2px 1px #376f8545; animation: water-rings 4.8s linear infinite; }
+.water-landing i:nth-child(2) { animation-delay: -1.6s; }
+.water-landing i:nth-child(3) { animation-delay: -3.2s; }
+.water-hint {
+  position: absolute; top: 98%; left: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  border: 1px solid #ffffffb0; border-radius: 2rem; padding: .35rem .85rem;
+  background: #edfaffd6; color: #164d62; box-shadow: 0 2px 10px #24718614;
+  font: 550 .82rem/1.35 var(--sans); pointer-events: none;
+}
+@keyframes water-drift { from { transform: translate(-2px, 5px) rotate(-5deg); } to { transform: translate(4px,-7px) rotate(8deg); } }
+@keyframes water-rings { 0% { transform: scale(.32); opacity: 0; } 15% { opacity: .92; } 100% { transform: scale(1.12); opacity: 0; } }
+[data-water-paused="true"] :is(.water-beads i,.water-landing i) { animation-play-state: paused; }
+@media (max-width: 1050px) and (min-width: 701px) { .water-studio { left: 76%; width: min(47vw, 75svh); } }
+@media (max-width: 700px) {
+  #home.hero { --scene-height: calc(108px + clamp(248px, 66vw, 364px)); padding-top: var(--scene-height); }
+  #home .biki-stage { height: calc(var(--scene-height) + 30px); background-size: 100% 100%; }
+  #home { background: linear-gradient(#76d6e1 38%,#b0e6e7 73%,#c9eff0); }
+  .water-studio { width: clamp(246px, 65vw, 362px); left: 50%; top: 108px; transform: translateX(-50%); }
+  .water-hint { top: 96%; font-size: .78rem; }
+  .water-ball { width: 87%; }
+}

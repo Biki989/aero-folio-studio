@@ -4,9 +4,9 @@ import { useMotionPreference } from "./useMotionPreference";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MotionConfig, motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { Aperture, ArrowUpToLine, BriefcaseBusiness, ChevronDown, Code2, FolderOpen, Layers3, Mail, Moon, Mouse, Box, FileDown, Sparkle, Sun } from "lucide-react";
+import { Aperture, ArrowUpToLine, BriefcaseBusiness, ChevronDown, Code2, FolderOpen, Layers3, Mail, Moon, Mouse, Pause, Play, Box, FileDown, Sparkle, Sun } from "lucide-react";
 import profile from "../profile.json";
-import ModelView from "./ModelView";
+import WaterScene from "./WaterScene";
 import AboutSkills from "./AboutSkills";
 import Projects, { projectCount } from "./Projects";
 import { categories, skills } from "./toolkit";
@@ -71,14 +71,15 @@ function Navigation({ active, toggle, twilight }: { active: string; toggle: () =
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const [live,setLive] = useState(false);
+  const [waterPaused, setWaterPaused] = useState<boolean | null>(null);
   const reduce = useMotionPreference();
+  const stillWater = waterPaused ?? reduce;
   const { scrollYProgress } = useScroll({target:ref, offset:["start start","end start"]});
   const lift = useTransform(scrollYProgress,[0,1],[0,-32]);
   const scale = useTransform(scrollYProgress,[0,0.95],[1,0.982]);
   const filter = useTransform(scrollYProgress,[0,0.85],["blur(0px)","blur(1.8px)"]);
   return <section id="home" ref={ref} className="hero" aria-labelledby="hero-title">
-    <div className={"biki-stage"+(live?" live":"")}>{live && <div className="portrait-stage"><ModelView name="portrait" label="Biki Kalita in a sculptural glass portrait frame" portrait/></div>}</div>
+    <WaterScene paused={stillWater}/>
     <div className="hero-inner">
       <motion.article className="hero-plaque aero-glass" style={reduce ? {} : { y:lift, scale, filter }}>
         <motion.div initial={reduce ? false : {y:8}} animate={{y:0}} transition={{duration:0.66}}>
@@ -100,7 +101,7 @@ function Hero() {
     <div className="hero-bottom">
       <span className="folio-mark"><span/>AI research &amp; computer vision</span>
       <a className="scroll-cue" href="#work"><span className="scroll-icon"><Mouse size={16}/></span>Scroll to projects<ChevronDown size={12}/></a>
-      <button className="scene-control" type="button" onClick={()=>setLive(!live)} aria-pressed={live}><Box size={15}/>{live?"Close 3D portrait":"View 3D portrait"}</button>
+      <button className="scene-control" type="button" onClick={()=>setWaterPaused(!stillWater)}>{stillWater ? <Play size={15}/> : <Pause size={15}/>} {stillWater ? "Play water" : "Pause water"}</button>
     </div>
   </section>;
 }

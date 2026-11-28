@@ -179,11 +179,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [open,setOpen] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (index !== 0) return;
-    const inspect = () => { opener.current = document.activeElement as HTMLElement; setOpen(true); };
+    const inspect = (event: Event) => {
+      const key = event instanceof CustomEvent ? event.detail : projects[0].key;
+      if (key !== project.key) return;
+      opener.current = document.activeElement as HTMLElement;
+      setOpen(true);
+    };
     window.addEventListener("portfolio:inspect",inspect);
     return () => window.removeEventListener("portfolio:inspect",inspect);
-  },[index]);
+  },[project.key]);
   const reduce = useMotionPreference();
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -195,15 +199,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   function tilt(event: PointerEvent<HTMLElement>) {
     if (reduce || event.pointerType !== "mouse") return;
     const box = event.currentTarget.getBoundingClientRect();
-    rx.set(((event.clientY - box.top) / box.height - .5) * -4);
-    ry.set(((event.clientX - box.left) / box.width - .5) * 4);
+    event.currentTarget.style.setProperty("--light-x", (event.clientX - box.left) + "px");
+    event.currentTarget.style.setProperty("--light-y", (event.clientY - box.top) + "px");
+    rx.set(((event.clientY - box.top) / box.height - .5) * -6);
+    ry.set(((event.clientX - box.left) / box.width - .5) * 6);
   }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <motion.article className={`aw-card aw-card--${layout} aero-glass`} onPointerMove={tilt} onPointerLeave={() => { rx.set(0); ry.set(0); }}
         style={{ rotateX, rotateY, transformPerspective: 1400 }}
-        initial={false} whileInView={reduce ? undefined : { y: [8, 0], opacity: [.94, 1] }} viewport={{ once: true, amount: .15 }} transition={{ duration: .55 }}>
+        initial={false} whileInView={reduce ? undefined : { y: [26, 0], opacity: [.65, 1] }} viewport={{ once: true, amount: .15 }} transition={{ duration: .55 }}>
         <ProjectCover project={project} featured={!index} />
         <div className="aw-card-body">
           <span className="aw-category"><Icon size={14} strokeWidth={1.7} aria-hidden="true" />{project.category}</span>

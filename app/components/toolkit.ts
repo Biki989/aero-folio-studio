@@ -14,9 +14,9 @@ export const skills = [
 ] as const;
 
 export const categories = [
-  { name: "Programming", Icon: Binary, tools: ["Python", "SQL", "NumPy", "Pandas"] },
-  { name: "Machine learning", Icon: BrainCircuit, tools: ["PyTorch", "scikit-learn", "Transformers"] },
-  { name: "MLOps", Icon: Workflow, tools: ["Docker", "OpenCV", "AWS"] },
+  { name: "Programming", project: { key: "food", title: "Food Detection & Nutrient Analysis" }, Icon: Binary, tools: ["Python", "SQL", "NumPy", "Pandas"] },
+  { name: "Machine learning", project: { key: "mri", title: "Brain MRI & Explainable AI" }, Icon: BrainCircuit, tools: ["PyTorch", "scikit-learn", "Transformers"] },
+  { name: "MLOps", project: { key: "attendance", title: "QR & Face Attendance" }, Icon: Workflow, tools: ["Docker", "OpenCV", "AWS"] },
 ] as const;
 
 export const technologies = ["Python", "C++", "Java", "SQL", "PyTorch", "TensorFlow", "MONAI", "OpenCV", "scikit-learn", "Hugging Face", "Flask", "FastAPI", "Streamlit", "MongoDB", "Git", "Docker", "Kubernetes", "AWS", "NumPy", "Pandas"] as const;

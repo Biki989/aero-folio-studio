@@ -183,3 +183,12 @@
 .aw-gallery-view .model-inspector {width:100%}
 .project-reference {margin:0;padding:12px;color:#183e59}.project-reference img {max-height:340px;width:100%;object-fit:contain}.project-reference figcaption{font-size:.85rem;padding-top:8px}
 .aw-tone-food {--aw-dark:#598975;--aw-mid:#aadab1;--aw-lit:#eafaec}.aw-tone-freight {--aw-dark:#547bb3;--aw-mid:#a6c9eb;--aw-lit:#eaf5ff}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aw-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(15rem circle at var(--light-x,50%) var(--light-y,50%),#ffffff45,transparent);
+    opacity: 0; transition: opacity .25s;
+  }
+  .aw-card:hover::after { opacity: 1; }
+}

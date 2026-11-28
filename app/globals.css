@@ -173,17 +173,20 @@ html { scroll-padding-top:0; }
 .model-tools {position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;background:#f4ffffe8;border:1px solid white;border-radius:24px;padding:4px 10px;font-size:.8rem}
 .model-tools button {padding:3px 6px;border-radius:12px}
 #home {isolation:isolate;overflow:hidden;background:#82d4e4}
-.biki-stage {position:absolute;inset:0;z-index:-1;background:#87d9e6 url('/images/biki-hero.webp') center/cover no-repeat;filter:var(--scene-filter)}
-.biki-stage.live {background-image:url('/images/biki-water.webp')}
-.portrait-stage {position:absolute;inset:12% 0 10% 49%}
-.portrait-model {height:100%;background:none}
 .hero-inner,.hero-bottom {pointer-events:none}.hero-plaque,.hero-bottom a,.hero-bottom button {pointer-events:auto}
 .resume-records {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .resume-records article {border-radius:20px;padding:22px}
 .resume-records small,.resume-records strong {display:block}.resume-records small {font-size:.82rem;color:#31566c}.resume-records h3 {font:500 1.55rem/1.2 var(--serif);margin:8px 0}
-.resume-records p {margin:8px 0 0}.bio-portrait {object-fit:cover;object-position:center 32%;width:68px;height:68px;border-radius:50%;border:2px solid white;margin-bottom:10px}
+.resume-records p {margin:8px 0 0}
 .case-links {display:flex;gap:12px;flex-wrap:wrap;padding-top:14px}.case-links a {text-decoration:underline;font-weight:600}
-@media(max-width:700px){.resume-records {grid-template-columns:1fr}.biki-stage {background-color:#a0e4e2;background-size:auto 360px;background-position:73% 28px}.biki-stage.live {background-position:center 28px}.portrait-stage {inset:98px 0 auto;height:245px}.hero {padding-top:clamp(340px,44svh,420px)}.hero-bottom .scene-control {font-size:.73rem}.portrait-model .model-tools{bottom:0}}
-.biki-stage {z-index:0}
+@media(max-width:700px){.resume-records {grid-template-columns:1fr}.hero-bottom .scene-control {font-size:.73rem}}
 .hero-inner {position:relative;z-index:1}
 .hero-bottom {z-index:2}
+
+.hero-stat { transition: transform .2s, box-shadow .2s; }
+.hero-stat:is(:hover,:focus-visible) { transform: translateY(-3px); box-shadow: 0 5px 12px #246a8321; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-gleams svg { animation: hero-glint 4.8s ease-in-out infinite; }
+  .hero-gleams svg + svg { animation-delay: -1.8s; }
+  @keyframes hero-glint { 0%,68%,100% { opacity:.55; transform:scale(.88); } 82% { opacity:1; transform:scale(1.12); } }
+}

@@ -9,7 +9,7 @@ import {
   type CSSProperties, type ReactNode,
 } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Compass, Focus, MapPin } from "lucide-react";
+import { Box, ChevronDown, Compass, Focus, MapPin } from "lucide-react";
 import { categories, skills, technologies } from "./toolkit";
 import StudyArt from "./StudyArt";
 import "./study-sections.css";
@@ -144,6 +144,7 @@ function TechMarquee() {
 }
 
 export default function AboutSkills() {
+  const [selected, setSelected] = useState<string | null>(null);
   return (
     <>
       <Section id="about">
@@ -152,9 +153,9 @@ export default function AboutSkills() {
           <Study kind="about" />
           <div className="as-about-content">
             <div className="as-quote aero-glass">
-              <Image className="bio-portrait" src="/images/biki-portrait.webp" alt="Biki Kalita" width={68} height={68}/>
-              <p>From research to practical AI systems.</p>
-              <span>Biki Kalita · Machine Learning Engineer</span>
+              <Image className="bio-portrait" src="/images/biki-portrait.webp" alt="Biki Kalita" width={800} height={1000} sizes="(max-width: 660px) 33vw, 15vw"/>
+              <div><p>From research to practical AI systems.</p>
+                <span>Biki Kalita · Machine Learning Engineer</span></div>
             </div>
             <dl className="as-facts">
               {[
@@ -181,12 +182,22 @@ export default function AboutSkills() {
         <Study kind="skills" />
         <TechMarquee />
         <div className="as-category-grid">
-          {categories.map(({ name, tools, Icon }) => (
-            <article key={name} className="as-category aero-glass">
-              <span className="as-category-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
-              <h3>{name}</h3><p>{tools.join(" · ")}</p>
-            </article>
-          ))}
+          {categories.map(({ name, tools, Icon, project }) => {
+            const open = selected === name;
+            const panel = "skill-project-" + project.key;
+            return <article key={name} className="as-category aero-glass">
+              <h3><button type="button" aria-expanded={open} aria-controls={panel} onClick={() => setSelected(open ? null : name)}>
+                <span className="as-category-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true"/></span>
+                <span>{name}</span><ChevronDown className="as-disclose" size={16} aria-hidden="true"/>
+              </button></h3>
+              <p>{tools.join(" · ")}</p>
+              <div className="as-related" id={panel} inert={!open} aria-hidden={!open}>
+                <div><button type="button" onClick={() => window.dispatchEvent(new CustomEvent("portfolio:inspect", {detail: project.key}))}>
+                  <Box size={16} aria-hidden="true"/>{project.title}
+                </button></div>
+              </div>
+            </article>;
+          })}
         </div>
       </Section>
     </>
